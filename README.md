@@ -1,483 +1,179 @@
-Safety on Your Wrist
-A minimalist smartwatch-based heart-rate monitoring prototype that detects when the demo heart rate falls below 45 BPM and activates an alarm.
+# Safety on Your Wrist
 
-This project is designed for educational and demonstration purposes. It can operate in Simulation Mode without a physical smartwatch and can later be extended to support Bluetooth-enabled wearable devices.
+Smartwatch-Based Sleep and Drowsiness Detection is a vanilla HTML, CSS, and JavaScript prototype for an undergraduate engineering project. It demonstrates two related modes: nighttime estimated sleep monitoring and daytime or driving-oriented possible drowsiness detection.
 
-Features
-Minimalist and responsive user interface.
+## Features
 
-Real-time demo heart-rate display.
+- Responsive home, dashboard, sleep monitor, drowsiness monitor, and project information pages.
+- Simulation mode that updates heart rate, movement, inactivity, optional SpO2, sleep stage, and alert level every second.
+- Web Bluetooth module with editable UUID configuration for a smartwatch or ESP32-style prototype.
+- Rule-based drowsiness detector using rolling movement and heart-rate windows.
+- Estimated sleep report with sleep efficiency, wake periods, stage timeline, and quality score.
+- Canvas charts for heart rate, movement, drowsiness, alert events, and sleep stages.
+- Browser notifications, Web Audio alarm, Vibration API support, alert acknowledgement, and alert history.
+- localStorage for user settings, readings, sleep reports, alert history, and selected mode.
+- JSON and CSV export buttons.
+- Light mode, dark mode, keyboard focus styles, ARIA live alerts, and accessible status text.
 
-Low-heart-rate threshold set to 45 BPM.
+## Technologies Used
 
-Automatic alarm when the heart rate remains below 45 BPM.
+- HTML5
+- CSS3
+- Vanilla JavaScript ES modules
+- Canvas API
+- Web Bluetooth API where supported
+- Web Audio API
+- Browser Notifications API
+- Vibration API where supported
+- localStorage
 
-Three-reading confirmation system to reduce false alarms.
+No React, Angular, Vue, Bootstrap, Tailwind, backend, or build tool is required.
 
-Repeating alarm sound using the Web Audio API.
+## System Workflow
 
-Visual low-heart-rate warning.
+1. The user connects a compatible Bluetooth device or starts Simulation Mode.
+2. Sensor readings are validated and added to a rolling local window.
+3. The drowsiness detector calculates average movement, inactivity duration, heart-rate deviation from baseline, and heart-rate variability estimate.
+4. The app classifies the current state as Alert, Slightly Fatigued, Drowsy, or Critical.
+5. Dashboard cards, charts, recommendations, and alerts update in real time.
+6. Sleep mode estimates sleep-stage labels and generates a local report.
+7. Demo data stays in the browser and can be exported or cleared.
 
-Optional browser vibration support.
+## Hardware Requirements
 
-Start, pause, reset, and simulation controls.
+Simulation mode requires no hardware. For a hardware demo, use one of these:
 
-Button to generate a low-heart-rate alert immediately.
+- A compatible Bluetooth smartwatch that exposes usable sensor services.
+- A Bluetooth-enabled microcontroller prototype such as ESP32.
+- Optional heart-rate, movement, battery, buzzer, and SpO2 sensors.
 
-Heart-rate graph with a 45 BPM threshold line.
+Consumer smartwatch Bluetooth services are not universal, so real device integration requires calibration and UUID configuration.
 
-Alert history with date, time, BPM, and alert status.
+## Software Requirements
 
-LocalStorage support for saving alert records.
+- A modern browser.
+- Chrome or Edge is recommended for Web Bluetooth.
+- A local static file server.
 
-Configurable heart-rate threshold.
+## Installation Steps
 
-Light, clean, and mobile-friendly design.
+1. Download or open this folder.
+2. Keep the folder structure unchanged.
+3. Start a local server from the `sleep-detection-system` directory.
 
-Works without a smartwatch through Demo Mode.
+## How to Run Using a Local Server
 
-Important Disclaimer
-This project is an educational demonstration using simulated heart-rate data. It is not a medical device and must not be used for diagnosis, emergency decisions, driving safety, or treatment.
+From the project directory:
 
-A heart-rate reading below 45 BPM may have different meanings depending on the person, activity, sleep state, sensor accuracy, medication, and symptoms. Seek professional medical advice for concerning or repeated readings.
+```bash
+python -m http.server 8000
+```
 
-Project Workflow
-The website follows this process:
+Open:
 
-text
-Start Demo
-    ↓
-Generate heart-rate data
-    ↓
-Display current BPM
-    ↓
-Compare BPM with 45 BPM threshold
-    ↓
-Confirm three consecutive low readings
-    ↓
-Activate alarm
-    ↓
-Display warning and save alert
-    ↓
-Stop alarm when acknowledged or BPM returns to 45 BPM or above
-Alarm Logic
-The default low-heart-rate threshold is:
+```text
+http://localhost:8000
+```
 
-text
-45 BPM
-The alarm is triggered when:
+You can also use any simple static server, such as the VS Code Live Server extension.
 
-text
-Heart rate < 45 BPM
-To reduce false alarms, the system requires the heart rate to remain below 45 BPM for three consecutive readings.
+## How to Use Simulation Mode
 
-Example:
+1. Open `dashboard.html`.
+2. Select a scenario: normal, mild fatigue, driver drowsiness, sleep session, sensor noise, or Bluetooth disconnection.
+3. Press Start Simulation.
+4. Use Increase Drowsiness or Decrease Drowsiness to change the risk level.
+5. Watch the dashboard update every second.
 
-javascript
-if (heartRate < 45) {
-    lowHeartRateCount++;
+Simulation Mode - Data is generated for demonstration purposes.
 
-    if (lowHeartRateCount >= 3 && !alarmActive) {
-        startLowHeartRateAlarm();
-    }
-} else {
-    lowHeartRateCount = 0;
-    stopLowHeartRateAlarm();
-}
-The alarm does not restart continuously while the heart rate remains below the threshold. It can restart only after the reading returns to 45 BPM or above and later falls below the threshold again.
+## How to Configure Bluetooth UUIDs
 
-Alert States
-State	Description
-Normal	Heart rate is 45 BPM or above.
-Checking Reading	The system is confirming a low reading.
-Low Heart Rate Warning	The heart rate has fallen below the threshold.
-Alarm Active	The alarm sound and warning display are active.
-Alarm Acknowledged	The user has acknowledged the alert.
-Monitoring Paused	Demo monitoring is temporarily stopped.
-Device Disconnected	No wearable or simulated data is available.
-User Interface
-The minimalist interface contains:
+Open `js/bluetooth.js` and replace the placeholder values:
 
-Header
-Project name.
+```javascript
+export const bluetoothConfig = {
+  serviceUUID: "REPLACE_WITH_DEVICE_SERVICE_UUID",
+  heartRateCharacteristicUUID: "REPLACE_WITH_HEART_RATE_CHARACTERISTIC_UUID",
+  accelerometerCharacteristicUUID: "REPLACE_WITH_ACCELEROMETER_CHARACTERISTIC_UUID",
+  batteryCharacteristicUUID: "REPLACE_WITH_BATTERY_CHARACTERISTIC_UUID"
+};
+```
 
-Short description.
+Do not assume a universal smartwatch service UUID. Configure these values for the selected smartwatch, BLE module, or ESP32 firmware.
 
-Connection status.
+## Data Format
 
-Simulation Mode badge.
-
-Heart-rate card
-Displays:
-
-Current heart rate.
-
-BPM unit.
-
-Low-heart-rate threshold.
-
-Current system status.
-
-Last updated time.
-
-Demo controls
-Start Demo.
-
-Pause Demo.
-
-Reset Demo.
-
-Lower Heart Rate.
-
-Increase Heart Rate.
-
-Generate Low Heart Rate Alert.
-
-Alarm warning
-When the heart rate is below 45 BPM, the interface displays:
-
-text
-LOW HEART RATE DETECTED
-Current reading: 40 BPM
-Threshold: below 45 BPM
-The warning card changes to red and provides:
-
-Stop Alarm button.
-
-Acknowledge Alert button.
-
-Alarm start time.
-
-Current BPM value.
-
-Heart-rate chart
-The chart displays:
-
-Heart rate over time.
-
-Time on the horizontal axis.
-
-BPM on the vertical axis.
-
-A horizontal threshold line at 45 BPM.
-
-Red data points for readings below the threshold.
-
-Alert history
-Each alert contains:
-
-Date.
-
-Time.
-
-Heart-rate value.
-
-Alert type.
-
-Alert status.
-
-Example:
-
-text
-11 Aug 2026 | 7:30:15 PM | 40 BPM | Low Heart Rate | Acknowledged
-Technologies Used
-HTML5 for page structure.
-
-CSS3 for styling and responsive layout.
-
-Vanilla JavaScript for application logic.
-
-Web Audio API for the alarm sound.
-
-Vibration API for supported devices.
-
-LocalStorage for saving alert history and settings.
-
-Canvas or a lightweight chart library for heart-rate visualization.
-
-Web Bluetooth API for future smartwatch connectivity.
-
-Project Structure
-text
-safety-on-your-wrist/
-│
-├── index.html
-├── style.css
-│
-├── js/
-│   ├── app.js
-│   ├── alarm.js
-│   ├── simulation.js
-│   ├── charts.js
-│   └── storage.js
-│
-└── README.md
-File Description
-index.html
-Contains the main website structure, including:
-
-Header.
-
-Heart-rate card.
-
-Status card.
-
-Demo controls.
-
-Alert banner.
-
-Chart container.
-
-Alert history table.
-
-Settings section.
-
-style.css
-Controls:
-
-Minimalist layout.
-
-Typography.
-
-Colors.
-
-Responsive behavior.
-
-Alert states.
-
-Buttons.
-
-Cards.
-
-Mobile layout.
-
-app.js
-Controls the main application logic:
-
-Initializes the website.
-
-Updates the interface.
-
-Connects modules.
-
-Handles button events.
-
-Manages monitoring states.
-
-alarm.js
-Manages:
-
-Alarm sound.
-
-Alarm start and stop.
-
-Warning display.
-
-Optional vibration.
-
-Alarm state.
-
-simulation.js
-Generates demo heart-rate data and manages:
-
-Start Demo.
-
-Pause Demo.
-
-Reset Demo.
-
-Increase heart rate.
-
-Lower heart rate.
-
-Low-heart-rate test scenario.
-
-charts.js
-Creates and updates:
-
-Heart-rate chart.
-
-Threshold line.
-
-Historical data display.
-
-storage.js
-Manages LocalStorage data, including:
-
-Alert history.
-
-User settings.
-
-Heart-rate threshold.
-
-Alarm preferences.
-
-Installation
-Option 1: Open directly
-For basic Simulation Mode:
-
-Download or clone the project.
-
-Open index.html in a web browser.
-
-Click Start Demo.
-
-Some browser features, such as audio and Bluetooth, may work more reliably when the project is served through a local development server.
-
-Option 2: Use a local server
-Using Python:
-
-bash
-python -m http.server 5500
-Then open:
-
-text
-http://localhost:5500
-Using Node.js:
-
-bash
-npx serve .
-Then open the local address shown in the terminal.
-
-How to Use
-Open the website.
-
-Click Start Demo.
-
-Observe the simulated heart-rate value.
-
-Click Generate Low Heart Rate Alert.
-
-The demo heart rate will change to approximately 40 BPM.
-
-After the confirmation period, the alarm will start.
-
-Review the warning message and alert history.
-
-Click Stop Alarm to stop the sound.
-
-Click Reset Demo to restore the normal state.
-
-Use the settings panel to change the alarm threshold or alert preferences.
-
-Testing the Alarm
-The easiest way to test the alarm is:
-
-Start the website.
-
-Click Start Demo.
-
-Click Generate Low Heart Rate Alert.
-
-Confirm that the heart rate falls below 45 BPM.
-
-Wait for three consecutive low readings.
-
-Verify that:
-
-The warning banner appears.
-
-The alarm sound starts.
-
-The heart-rate card turns red.
-
-The alert is added to the history table.
-
-Click Stop Alarm.
-
-Increase the heart rate to 45 BPM or above.
-
-Confirm that the warning state is reset.
-
-Example Sensor Data
-The demo system may use data in the following format:
-
-javascript
+```javascript
 {
-    timestamp: "2026-08-11T19:30:15.000Z",
-    heartRate: 40,
-    source: "simulation",
-    status: "low-heart-rate"
+  timestamp: "2026-08-11T18:30:00.000Z",
+  heartRate: 72,
+  movementIntensity: 0.24,
+  inactivitySeconds: 18,
+  spo2: 98,
+  connectionState: "simulation"
 }
-Possible data sources include:
+```
 
-Simulation Mode.
+## Detection Algorithm
 
-Bluetooth smartwatch.
+The prototype uses a transparent rule-based algorithm. It calculates:
 
-ESP32 or similar microcontroller.
+- Average movement intensity
+- Movement variance
+- Inactivity duration
+- Average heart rate
+- Heart-rate variation
+- Consecutive abnormal windows
 
-Compatible heart-rate sensor.
+Initial classification:
 
-Browser Permissions
-The browser may request permission for:
+```text
+0-29   = Alert
+30-49  = Slightly Fatigued
+50-69  = Drowsy
+70-100 = Critical Risk
+```
 
-Audio playback.
+These thresholds are prototype values and must be calibrated and validated using real test data.
 
-Notifications.
+## Limitations
 
-Vibration.
+This system is not a certified medical or automotive safety device. It cannot diagnose sleep disorders, reliably identify every sleep stage, guarantee accident prevention, replace polysomnography, or replace professional medical evaluation.
 
-Bluetooth access.
+## Privacy Statement
 
-The user must interact with the page before the browser permits audio playback. If the alarm sound does not play, click Start Demo first and try again.
+This prototype stores demo health and session data only in browser localStorage. It does not upload data to a server. Use the Clear Local Data button to remove stored data.
 
-Future Improvements
-Possible future developments include:
+## Safety Disclaimer
 
-Bluetooth smartwatch integration.
+This prototype provides sensor-based estimates for educational and awareness purposes only. It is not a medical device and must not be used as the sole safety system while driving or operating machinery. If drowsiness is detected, the user should stop the vehicle or activity safely and rest.
 
-ESP32 sensor support.
+## Future Improvements
 
-Real-time heart-rate streaming.
+- Real wearable and ESP32 calibration.
+- Better sensor-fusion models.
+- User-specific baseline learning.
+- Offline PWA packaging.
+- Optional configured emergency contact workflow.
+- Larger validation dataset and accessibility testing.
 
-Mobile application integration.
+## File Guide
 
-Cloud-based health reports.
-
-User profiles and personalized thresholds.
-
-Heart-rate variability analysis.
-
-Sleep monitoring mode.
-
-Drowsiness detection mode.
-
-Emergency contact notifications.
-
-Exportable PDF reports.
-
-Machine-learning-based analysis.
-
-Improved sensor validation.
-
-Offline Progressive Web App support.
-
-Limitations
-The current version uses simulated heart-rate data.
-
-Demo values do not represent actual medical measurements.
-
-The alarm threshold is a project setting and not a universal medical limit.
-
-A low heart-rate reading may be caused by sensor error.
-
-The system does not diagnose heart conditions.
-
-The system does not replace professional medical monitoring.
-
-Browser support for Bluetooth, audio, notifications, and vibration may vary.
-
-The prototype has not been clinically validated.
-
-Privacy
-This prototype stores data locally in the browser using LocalStorage.
-
-The application does not upload data to a server by default. Users should clear browser storage before using the application on a shared computer.
-
-The project should not collect personal health information unless proper security, consent, authentication, and data-protection measures are implemented.
-
-License
-This project is intended for educational and prototype development purposes.
-
-You may modify and extend the source code for academic projects, demonstrations, and research prototypes. Add a suitable open-source license here if the project is later published publicly.
+- `index.html`: Home page, hero, disclaimer, feature cards, and primary actions.
+- `dashboard.html`: Main live dashboard, connection panel, simulation panel, charts, settings, and exports.
+- `sleep-monitor.html`: Nighttime estimated sleep session page and sleep report.
+- `drowsiness-monitor.html`: Driver or safety-sensitive monitoring page with alert history.
+- `project-info.html`: Documentation, market overview, costs, pricing models, ethics, and test plan.
+- `css/style.css`: Shared theme, layout, controls, cards, header, and home-page styles.
+- `css/dashboard.css`: Dashboard cards, alert banners, risk meter, charts, and tables.
+- `css/responsive.css`: Tablet and mobile layout rules.
+- `js/app.js`: Page controller that connects modules, handles UI events, updates state, and renders pages.
+- `js/bluetooth.js`: Web Bluetooth connection module and editable UUID configuration.
+- `js/simulation.js`: One-second simulated sensor data generator and scenario controls.
+- `js/sensorProcessor.js`: Validation, smoothing, moving averages, inactivity, and rolling-window utilities.
+- `js/drowsinessDetector.js`: Modular rule-based fatigue score and classification logic.
+- `js/sleepAnalyzer.js`: Estimated sleep-stage labels and sleep report generation.
+- `js/charts.js`: Vanilla Canvas line charts and sleep-stage visualization.
+- `js/storage.js`: localStorage settings, sessions, alerts, reports, and exports.
+- `js/notifications.js`: Notification permission, browser alerts, Web Audio alarm, and vibration support.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleep Monitor - Safety on Your Wrist</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="sleep">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">SW</span><span>Safety on Your Wrist</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="sleep-monitor.html" aria-current="page">Sleep</a>
+      <a href="drowsiness-monitor.html">Drowsiness</a>
+      <a href="project-info.html">Project Info</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main class="dashboard-shell">
+    <section class="page-title">
+      <div><p class="eyebrow">Nighttime mode</p><h1>Estimated Sleep Monitoring</h1></div>
+      <div class="button-row compact"><button class="primary" id="startSleep" type="button">Start Sleep Session</button><button class="secondary" id="stopSleep" type="button">Stop Sleep Session</button></div>
+    </section>
+    <section class="disclaimer" role="note">Estimated sleep stages are educational approximations and do not replace polysomnography or medical evaluation.</section>
+    <section class="status-strip">
+      <article class="status-card"><span>Session Duration</span><strong id="sleepDuration">00:00:00</strong></article>
+      <article class="status-card"><span>Estimated Sleep Onset</span><strong id="sleepOnset">--</strong></article>
+      <article class="status-card"><span>Estimated Wake-up</span><strong id="wakeUpTime">--</strong></article>
+      <article class="status-card"><span>Total Estimated Sleep</span><strong id="totalSleep">--</strong></article>
+      <article class="status-card"><span>Wake Periods</span><strong id="wakePeriods">0</strong></article>
+      <article class="status-card"><span>Sleep Efficiency</span><strong id="sleepEfficiency">--%</strong></article>
+      <article class="status-card"><span>Sleep Quality</span><strong><span id="sleepQuality">0</span>/100</strong></article>
+    </section>
+    <section class="chart-grid">
+      <article class="card chart-card"><h2>Movement Graph</h2><canvas id="sleepMovementChart"></canvas></article>
+      <article class="card chart-card"><h2>Heart-Rate Graph</h2><canvas id="sleepHeartChart"></canvas></article>
+      <article class="card chart-card wide"><h2>Estimated Sleep-Stage Timeline</h2><canvas id="sleepStageChart"></canvas></article>
+    </section>
+    <section class="card">
+      <h2>Sleep Recommendations</h2>
+      <ul class="clean-list" id="sleepRecommendations">
+        <li>Maintain a regular sleeping schedule.</li>
+        <li>Reduce screen exposure before bedtime.</li>
+        <li>Avoid relying on this prototype for medical diagnosis.</li>
+        <li>Consult a qualified healthcare professional if poor sleep continues.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Latest Sleep Report</h2>
+      <div id="sleepReport" class="report-block">Start a simulation or sleep session to generate a report.</div>
+    </section>
+  </main>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

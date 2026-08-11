@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drowsiness Monitor - Safety on Your Wrist</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="drowsiness">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">SW</span><span>Safety on Your Wrist</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="sleep-monitor.html">Sleep</a>
+      <a href="drowsiness-monitor.html" aria-current="page">Drowsiness</a>
+      <a href="project-info.html">Project Info</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main class="dashboard-shell">
+    <section class="page-title">
+      <div><p class="eyebrow">Safety-sensitive daytime mode</p><h1>Driver Drowsiness Detection</h1></div>
+      <div class="button-row compact"><button class="primary" id="startMonitoring" type="button">Start Monitoring</button><button class="secondary" id="stopMonitoring" type="button">Stop Monitoring</button><button class="secondary" id="enableNotifications" type="button">Enable Browser Alerts</button><button id="acknowledgeAlert" type="button">Acknowledge Alert</button></div>
+    </section>
+    <section id="driverAlertBanner" class="alert-banner normal" role="alert" aria-live="assertive">
+      <strong id="driverAlertLevel">Normal</strong>
+      <span id="driverAlertMessage">No strong fatigue indication detected.</span>
+    </section>
+    <section class="status-strip">
+      <article class="status-card"><span>Inactivity Timer</span><strong id="inactivityTimer">0s</strong></article>
+      <article class="status-card"><span>Drowsiness Score</span><strong><span id="driverScore">0</span>/100</strong></article>
+      <article class="status-card"><span>Alert Level</span><strong id="driverAlertText">Normal</strong></article>
+      <article class="status-card"><span>Current HR</span><strong><span id="driverHeartRate">--</span> bpm</strong></article>
+    </section>
+    <section class="chart-grid">
+      <article class="card chart-card"><h2>Live Movement Graph</h2><canvas id="liveMovementChart"></canvas></article>
+      <article class="card chart-card"><h2>Heart-Rate Graph</h2><canvas id="liveHeartChart"></canvas></article>
+    </section>
+    <section class="card">
+      <h2>Alert History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Level</th><th>Score</th><th>Message</th></tr></thead>
+          <tbody id="alertHistoryTable"><tr><td colspan="4">No alerts recorded.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Safety on Your Wrist</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">SW</span><span>Safety on Your Wrist</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="sleep-monitor.html">Sleep</a>
+      <a href="drowsiness-monitor.html">Drowsiness</a>
+      <a href="project-info.html">Project Info</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="page-title">
+      <div>
+        <p class="eyebrow">Live monitoring dashboard</p>
+        <h1>Sensor Status and Fatigue Assessment</h1>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Operating mode">
+        <button class="chip active" data-mode="driver">Driver Drowsiness Detection</button>
+        <button class="chip" data-mode="sleep">Sleep Monitoring</button>
+      </div>
+    </section>
+
+    <section class="disclaimer" role="note">
+      This prototype provides sensor-based estimates for educational and awareness purposes only. It is not a medical device and must not be used as the sole safety system while driving or operating machinery. If drowsiness is detected, the user should stop the vehicle or activity safely and rest.
+    </section>
+
+    <section class="status-strip">
+      <article class="status-card"><span>Connection</span><strong id="connectionStatus">Disconnected</strong></article>
+      <article class="status-card"><span>Device</span><strong id="deviceName">No device</strong></article>
+      <article class="status-card"><span>Battery</span><strong id="batteryLevel">--%</strong></article>
+      <article class="status-card"><span>Last Data</span><strong id="lastDataTime">No readings</strong></article>
+    </section>
+
+    <section id="alertBanner" class="alert-banner normal" role="alert" aria-live="assertive">
+      <strong id="alertStatus">Normal</strong>
+      <span id="alertMessage">No strong fatigue indication detected.</span>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card risk-card">
+        <div class="card-head">
+          <h2>Drowsiness Risk</h2>
+          <span id="fatigueClassification" class="pill success">Alert</span>
+        </div>
+        <div class="risk-meter" aria-label="Drowsiness risk from 0 to 100">
+          <div class="risk-value"><span id="riskScore">0</span><small>/100</small></div>
+          <div class="risk-bar"><span id="riskBar"></span></div>
+        </div>
+        <p class="muted">Prototype thresholds must be calibrated and validated with real test data.</p>
+      </article>
+
+      <article class="metric card"><span>Heart Rate</span><strong><span id="heartRate">--</span> bpm</strong></article>
+      <article class="metric card"><span>HRV Estimate</span><strong><span id="hrv">--</span> ms</strong></article>
+      <article class="metric card"><span>Movement Activity</span><strong><span id="movementScore">--</span></strong></article>
+      <article class="metric card"><span>SpO2</span><strong><span id="spo2">--</span>%</strong></article>
+      <article class="metric card"><span>Mode</span><strong id="operatingMode">Driver Drowsiness Detection</strong></article>
+
+      <article class="card recommendation">
+        <h2>Take a Break</h2>
+        <p id="breakRecommendation">Status is normal. Keep monitoring and take planned rest breaks during long activity.</p>
+        <button class="danger" id="emergencyAlert" type="button">Emergency Alert</button>
+      </article>
+    </section>
+
+    <section class="panel-grid">
+      <article class="card connection-panel">
+        <h2>Smartwatch Connection Panel</h2>
+        <div class="button-row compact">
+          <button class="primary" id="connectDevice" type="button">Connect Device</button>
+          <button class="secondary" id="disconnectDevice" type="button">Disconnect</button>
+          <button class="secondary" id="retryConnection" type="button">Retry Connection</button>
+        </div>
+        <label>Device Name <input id="deviceNameInput" type="text" placeholder="ESP32 prototype or smartwatch"></label>
+        <p>Bluetooth state: <strong id="bluetoothState">Disconnected</strong></p>
+        <ul class="sensor-list">
+          <li><span id="sensorAccelerometer">○</span> Accelerometer</li>
+          <li><span id="sensorHeartRate">○</span> Heart-rate sensor</li>
+          <li><span id="sensorSpo2">○</span> SpO2 sensor</li>
+          <li><span id="sensorBattery">○</span> Battery sensor</li>
+        </ul>
+        <p id="connectionError" class="warning-text"></p>
+      </article>
+
+      <article class="card simulation-panel">
+        <h2>Simulation Mode</h2>
+        <p class="simulation-label">Simulation Mode - Data is generated for demonstration purposes.</p>
+        <div class="button-row compact">
+          <button class="primary" id="simStart" type="button">Start Simulation</button>
+          <button class="secondary" id="simPause" type="button">Pause</button>
+          <button class="secondary" id="simReset" type="button">Reset</button>
+          <button class="secondary" id="enableNotifications" type="button">Enable Browser Alerts</button>
+        </div>
+        <div class="button-row compact">
+          <button id="increaseDrowsiness" type="button">Increase Drowsiness</button>
+          <button id="decreaseDrowsiness" type="button">Decrease Drowsiness</button>
+        </div>
+        <label>Scenario
+          <select id="scenarioSelect">
+            <option value="normal">Normal alert state</option>
+            <option value="mild">Mild fatigue</option>
+            <option value="driver">Driver drowsiness</option>
+            <option value="sleep">Sleep session</option>
+            <option value="noise">Sensor noise</option>
+            <option value="disconnect">Bluetooth disconnection</option>
+          </select>
+        </label>
+      </article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="card chart-card"><h2>Heart Rate Over Time</h2><canvas id="heartChart" aria-label="Heart rate chart"></canvas></article>
+      <article class="card chart-card"><h2>Movement Over Time</h2><canvas id="movementChart" aria-label="Movement intensity chart"></canvas></article>
+      <article class="card chart-card"><h2>Drowsiness Score Over Time</h2><canvas id="drowsinessChart" aria-label="Drowsiness score chart"></canvas></article>
+      <article class="card chart-card"><h2>Alert Events</h2><canvas id="alertChart" aria-label="Alert events chart"></canvas></article>
+    </section>
+
+    <section class="card data-actions">
+      <h2>Local Data</h2>
+      <div class="settings-grid">
+        <label>User Display Name <input id="userName" type="text" placeholder="Student demo user"></label>
+        <label>Baseline Heart Rate <input id="baselineHeartRate" type="number" min="40" max="130" value="72"></label>
+        <label>Baseline Movement <input id="baselineMovement" type="number" min="0" max="1" step="0.01" value="0.35"></label>
+        <label>Sensitivity <input id="sensitivity" type="range" min="0.7" max="1.4" step="0.05" value="1"></label>
+      </div>
+      <div class="button-row compact">
+        <button id="saveSettings" type="button">Save Settings</button>
+        <button id="exportJson" type="button">Export Session JSON</button>
+        <button id="exportCsv" type="button">Export Report CSV</button>
+        <button class="danger" id="clearData" type="button">Clear Local Data</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

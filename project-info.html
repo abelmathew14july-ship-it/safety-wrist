@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Information - Safety on Your Wrist</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="info">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">SW</span><span>Safety on Your Wrist</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="sleep-monitor.html">Sleep</a>
+      <a href="drowsiness-monitor.html">Drowsiness</a>
+      <a href="project-info.html" aria-current="page">Project Info</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main class="info-layout">
+    <section class="page-title">
+      <div><p class="eyebrow">Engineering project documentation</p><h1>Project Information</h1></div>
+    </section>
+    <section class="info-grid">
+      <article class="card"><h2>Problem Statement</h2><p>Drowsiness and poor sleep awareness can affect safety, health, and attention. This prototype explores low-cost wrist-based monitoring for educational use.</p></article>
+      <article class="card"><h2>Proposed Solution</h2><p>A smartwatch-based software system estimates nighttime sleep patterns and daytime possible drowsiness from movement, heart-rate, and optional SpO2 data. A separate ESP32 or similar microcontroller can be used when direct smartwatch data is unavailable.</p></article>
+      <article class="card"><h2>Market Overview</h2><p>Wearable health tools, fleet safety systems, and wellness dashboards show demand for understandable personal monitoring, though certified safety and medical systems require rigorous validation.</p></article>
+      <article class="card"><h2>Unique Value Proposition</h2><p>The project combines sleep awareness and safety-sensitive fatigue indication in one transparent, offline, browser-based prototype.</p></article>
+      <article class="card"><h2>Technologies Used</h2><p>HTML5, CSS3, vanilla JavaScript, Canvas charts, Web Bluetooth API where supported, Web Audio, Notifications, Vibration API, and localStorage.</p></article>
+      <article class="card"><h2>Working Model</h2><p>Sensor readings are validated, smoothed, compared with user baselines, and classified by a rule-based algorithm. Simulation mode supplies mock readings when hardware is unavailable.</p></article>
+      <article class="card"><h2>Challenges Faced</h2><p>Consumer smartwatch Bluetooth services vary widely, sleep stages cannot be confirmed from simple sensors, and false alarms must be reduced through rolling windows and calibration.</p></article>
+      <article class="card"><h2>Pricing Strategy</h2><p>Proposed pricing models include a free basic version, premium subscription for advanced analytics, enterprise plans for fleet operators, and a one-time offline application purchase. These are unvalidated models, not final market prices.</p></article>
+      <article class="card wide"><h2>Financial Projection</h2><p>Prototype cost in Indian rupees as an editable estimate.</p><div class="table-wrap"><table contenteditable="true"><thead><tr><th>Component</th><th>Estimated cost</th></tr></thead><tbody><tr><td>Microcontroller</td><td>&#8377;300</td></tr><tr><td>Motion sensor</td><td>&#8377;200</td></tr><tr><td>Buzzer</td><td>&#8377;50</td></tr><tr><td>Rechargeable battery</td><td>&#8377;150</td></tr><tr><td>Casing and wrist strap</td><td>&#8377;200</td></tr><tr><td>Wires and circuit board</td><td>&#8377;100</td></tr><tr><th>Estimated total</th><th>&#8377;1,000</th></tr></tbody></table></div><p class="muted">Actual prices vary according to the selected components, supplier, smartwatch compatibility, and manufacturing quantity.</p></article>
+      <article class="card"><h2>Key Outcomes</h2><p>Responsive dashboard, simulation mode, modular detection logic, local reports, and safety-focused warnings.</p></article>
+      <article class="card"><h2>Future Plans</h2><p>Real-device calibration, dataset collection, stronger anomaly detection, user profiles, offline PWA support, and optional configured emergency contacts.</p></article>
+      <article class="card"><h2>Limitations</h2><p>The system cannot diagnose sleep disorders, identify every sleep stage reliably, guarantee accident prevention, or replace professional medical evaluation.</p></article>
+      <article class="card"><h2>Ethical and Privacy Considerations</h2><p>No health data is uploaded in this prototype. Users should understand uncertainty, consent to browser permissions, and avoid relying on the system as the sole safety control.</p></article>
+      <article class="card wide"><h2>Testing Requirements</h2><div class="table-wrap"><table><thead><tr><th>Test</th><th>Sample Data</th><th>Expected Result</th></tr></thead><tbody id="testPlanTable"></tbody></table></div></article>
+    </section>
+  </main>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety on Your Wrist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Safety on Your Wrist</h1>
+        <p>Smartwatch Heart-Rate Monitoring</p>
+      </div>
+      <div class="header-status" aria-label="Connection status">
+        <span id="connectionIndicator" class="dot connected"></span>
+        <span>Connection: <strong id="connectionText">Simulation Mode</strong></span>
+        <span class="badge">Simulation Mode</span>
+      </div>
+    </header>
+
+    <section id="lowHeartRateWarning" class="alarm-banner hidden" role="alert" aria-live="assertive">
+      <div>
+        <h2>LOW HEART RATE DETECTED</h2>
+        <p class="alarm-message">ALERT: Heart rate below 45 BPM</p>
+        <p>Current reading: <strong><span id="alarmHeartRate">--</span> BPM</strong></p>
+        <p>Threshold: below <strong><span id="alarmThreshold">45</span> BPM</strong></p>
+        <p>Alarm started: <strong id="alarmStartedAt">--</strong></p>
+      </div>
+      <div class="alarm-actions">
+        <button id="stopAlarmBtn" class="danger" type="button">Stop Alarm</button>
+        <button id="acknowledgeAlertBtn" type="button">Acknowledge Alert</button>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <article id="heartRateCard" class="card heart-card">
+        <div class="card-title">
+          <span class="heart-icon" aria-hidden="true">HR</span>
+          <span>Current Heart Rate</span>
+        </div>
+        <div class="heart-value"><span id="heartRateValue">72</span> <small>BPM</small></div>
+        <p>Low-heart-rate alarm threshold: <strong><span id="thresholdDisplay">45</span> BPM</strong></p>
+        <p>Status: <strong id="heartRateStatus">Normal</strong></p>
+        <p>Last updated: <strong id="lastUpdated">--</strong></p>
+      </article>
+
+      <article class="card status-card">
+        <h2>Status</h2>
+        <p id="deviceStatus" class="status-text">Normal</p>
+        <p id="soundHint" class="hint">Click Start Demo to enable alarm sound.</p>
+      </article>
+
+      <article class="card demo-card">
+        <h2>Demo Mode</h2>
+        <div class="demo-readout">
+          <span>Current simulated heart rate</span>
+          <strong><span id="demoHeartRate">72</span> BPM</strong>
+        </div>
+        <p>Alarm threshold: <strong><span id="demoThreshold">45</span> BPM</strong></p>
+        <p>Demo status: <strong id="demoStatus">Monitoring Paused</strong></p>
+        <div class="button-grid">
+          <button id="startDemoBtn" type="button">Start Demo</button>
+          <button id="pauseDemoBtn" type="button">Pause Demo</button>
+          <button id="resetDemoBtn" type="button">Reset Demo</button>
+          <button id="lowerHeartRateBtn" type="button">Lower Heart Rate</button>
+          <button id="increaseHeartRateBtn" type="button">Increase Heart Rate</button>
+          <button id="generateLowAlertBtn" class="danger-outline" type="button">Generate Low Heart Rate Alert</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="card chart-card">
+      <div class="section-heading">
+        <h2>Heart Rate Chart</h2>
+        <div class="legend">
+          <span><i class="legend-line heart"></i>Heart rate</span>
+          <span><i class="legend-line threshold"></i>Low threshold</span>
+        </div>
+      </div>
+      <canvas id="heartRateChart" width="900" height="320" aria-label="Heart rate line chart"></canvas>
+    </section>
+
+    <section class="lower-grid">
+      <article class="card">
+        <h2>Alert History</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Heart rate</th>
+                <th>Alert type</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="alertHistoryBody">
+              <tr><td colspan="5">No alerts recorded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Settings</h2>
+        <form id="settingsForm" novalidate>
+          <label>
+            Low-heart-rate threshold input
+            <input id="thresholdInput" type="number" min="30" max="80" step="1" value="45" required>
+          </label>
+          <p id="thresholdError" class="error" aria-live="polite"></p>
+          <label class="check-row">
+            <input id="soundEnabled" type="checkbox" checked>
+            Enable alarm sound
+          </label>
+          <label class="check-row">
+            <input id="vibrationEnabled" type="checkbox" checked>
+            Enable vibration
+          </label>
+          <label class="check-row">
+            <input id="confirmationEnabled" type="checkbox" checked>
+            Enable confirmation delay
+          </label>
+          <label>
+            Confirmation delay
+            <input id="confirmationDelay" type="number" min="1" max="10" step="1" value="3">
+          </label>
+          <div class="button-grid settings-buttons">
+            <button id="saveSettingsBtn" type="submit">Save Settings</button>
+            <button id="clearHistoryBtn" type="button">Clear Alert History</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <footer class="disclaimer">
+      This is an educational demonstration using simulated heart-rate data. It is not a medical device and must not be used for diagnosis or emergency decisions. A heart-rate reading below 45 BPM may have different meanings depending on the person, activity, sleep state, sensor accuracy, and symptoms. Seek professional medical advice for concerning or repeated readings.
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
